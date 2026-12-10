@@ -61,10 +61,10 @@ export default function DashboardPage() {
   })).filter((p: any) => p.value > 0)
 
   const subPieData = advanced ? [
-    { name: "Active", value: advanced.subscriptions.active },
-    { name: "Free", value: advanced.subscriptions.free },
-    { name: "Past Due", value: advanced.subscriptions.past_due },
-    { name: "Churned", value: advanced.subscriptions.churned },
+    { name: "Active", value: advanced.subscriptions?.active ?? 0 },
+    { name: "Free", value: advanced.subscriptions?.free ?? 0 },
+    { name: "Past Due", value: advanced.subscriptions?.past_due ?? 0 },
+    { name: "Churned", value: advanced.subscriptions?.churned ?? 0 },
   ].filter(d => d.value > 0) : []
 
   return (
@@ -78,20 +78,20 @@ export default function DashboardPage() {
         />
 
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <StatCard title="Organizations" value={overview?.users.organizations ?? "—"} icon={Building2} accent="indigo"
-            description={`${overview?.billing.new_organizations_this_month ?? 0} new this month`} />
-          <StatCard title="Total Users" value={overview?.users.total ?? "—"} icon={Users} accent="violet"
-            description={`${overview?.users.staff ?? 0} staff`} />
-          <StatCard title="Orders" value={overview?.accounts.orders ?? "—"} icon={ShoppingBag} accent="sky" />
-          <StatCard title="Active Subs" value={overview?.accounts.active_subscriptions ?? "—"} icon={CreditCard} accent="emerald"
-            description={`${overview?.accounts.trialing_subscriptions ?? 0} trialing`} />
-          <StatCard title="MRR" value={`₦${((advanced?.revenue.mrr || 0) / 1e3).toFixed(0)}K`} icon={TrendingUp} accent="emerald"
-            trend={{ value: advanced?.revenue.growth_rate || 0, positive: (advanced?.revenue.growth_rate || 0) >= 0 }} />
-          <StatCard title="ARR" value={`₦${((advanced?.revenue.arr || 0) / 1e6).toFixed(1)}M`} icon={TrendingUp} accent="indigo" />
-          <StatCard title="Churn Rate" value={`${advanced?.subscriptions.churn_rate || 0}%`} icon={TrendingDown} accent="rose"
-            trend={{ value: advanced?.subscriptions.churn_rate || 0, positive: false }} />
-          <StatCard title="Subscription Revenue" value={formatCurrency(overview?.billing.subscription_revenue || 0)} icon={DollarSign} accent="amber"
-            description={`${formatCurrency(overview?.billing.revenue_this_month || 0)} this month`} />
+          <StatCard title="Organizations" value={overview?.users?.organizations ?? "—"} icon={Building2} accent="indigo"
+            description={`${advanced?.organizations?.this_month_new ?? 0} new this month`} />
+          <StatCard title="Total Users" value={overview?.users?.total ?? "—"} icon={Users} accent="violet"
+            description={`${overview?.users?.staff ?? 0} staff`} />
+          <StatCard title="Orders" value={overview?.business?.orders ?? "—"} icon={ShoppingBag} accent="sky" />
+          <StatCard title="Active Subs" value={overview?.business?.active_subscriptions ?? "—"} icon={CreditCard} accent="emerald"
+            description={`${overview?.business?.expired_subscriptions ?? 0} expired`} />
+          <StatCard title="MRR" value={`₦${((advanced?.revenue?.mrr || 0) / 1e3).toFixed(0)}K`} icon={TrendingUp} accent="emerald"
+            trend={{ value: advanced?.revenue?.growth_rate || 0, positive: (advanced?.revenue?.growth_rate || 0) >= 0 }} />
+          <StatCard title="ARR" value={`₦${((advanced?.revenue?.arr || 0) / 1e6).toFixed(1)}M`} icon={TrendingUp} accent="indigo" />
+          <StatCard title="Churn Rate" value={`${advanced?.subscriptions?.churn_rate || 0}%`} icon={TrendingDown} accent="rose"
+            trend={{ value: advanced?.subscriptions?.churn_rate || 0, positive: false }} />
+          <StatCard title="Subscription Revenue" value={formatCurrency(advanced?.revenue?.total_revenue || 0)} icon={DollarSign} accent="amber"
+            description={`${formatCurrency(advanced?.revenue?.this_month || 0)} this month`} />
         </div>
 
         {health && health.alerts.length > 0 && (
@@ -162,10 +162,10 @@ export default function DashboardPage() {
             <CardHeader><CardTitle className="flex items-center gap-2 text-sm font-medium text-slate-600"><Sparkles size={14} /> Subscriptions</CardTitle></CardHeader>
             <CardContent className="space-y-3">
               {[
-                { label: "Active", value: overview?.accounts.active_subscriptions },
-                { label: "Trialing", value: overview?.accounts.trialing_subscriptions },
-                { label: "Past Due", value: overview?.accounts.past_due_subscriptions },
-                { label: "Expired", value: overview?.accounts.expired_subscriptions },
+                { label: "Active", value: overview?.business?.active_subscriptions },
+                { label: "Expired", value: overview?.business?.expired_subscriptions },
+                { label: "Past Due", value: advanced?.subscriptions?.past_due },
+                { label: "Free", value: advanced?.subscriptions?.free },
               ].map((item) => (
                 <div key={item.label} className="flex items-center justify-between text-sm">
                   <span className="text-slate-600">{item.label}</span>
@@ -178,10 +178,10 @@ export default function DashboardPage() {
             <CardHeader><CardTitle className="text-sm font-medium text-slate-600">Billing</CardTitle></CardHeader>
             <CardContent className="space-y-3">
               {[
-                { label: "Total Revenue", value: formatCurrency(overview?.billing.subscription_revenue || 0) },
-                { label: "This Month", value: formatCurrency(overview?.billing.revenue_this_month || 0) },
-                { label: "MRR", value: formatCurrency(advanced?.revenue.mrr || 0) },
-                { label: "Conversion", value: `${advanced?.subscriptions.conversion_rate || 0}%` },
+                { label: "Total Revenue", value: formatCurrency(advanced?.revenue?.total_revenue || 0) },
+                { label: "This Month", value: formatCurrency(advanced?.revenue?.this_month || 0) },
+                { label: "MRR", value: formatCurrency(advanced?.revenue?.mrr || 0) },
+                { label: "Conversion", value: `${advanced?.subscriptions?.conversion_rate || 0}%` },
               ].map((item) => (
                 <div key={item.label} className="flex justify-between text-sm">
                   <span className="text-slate-600">{item.label}</span>
@@ -203,15 +203,15 @@ export default function DashboardPage() {
               </div>
               <div className="flex items-center justify-between">
                 <span className="text-sm text-slate-600">Organizations</span>
-                <span className="text-sm font-semibold">{overview?.users.organizations ?? "—"}</span>
+                <span className="text-sm font-semibold">{overview?.users?.organizations ?? "—"}</span>
               </div>
               <div className="flex items-center justify-between">
                 <span className="text-sm text-slate-600">Orders</span>
-                <span className="text-sm font-semibold">{overview?.accounts.orders ?? "—"}</span>
+                <span className="text-sm font-semibold">{overview?.business?.orders ?? "—"}</span>
               </div>
               <div className="flex items-center justify-between">
                 <span className="text-sm text-slate-600">Expenses</span>
-                <span className="text-sm font-semibold">{overview?.accounts.expenses ?? "—"}</span>
+                <span className="text-sm font-semibold">{overview?.money ? formatCurrency(overview.money.expenses) : "—"}</span>
               </div>
             </CardContent>
           </Card>
