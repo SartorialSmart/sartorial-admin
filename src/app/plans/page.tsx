@@ -16,7 +16,7 @@ export default function PlansPage() {
   const qc = useQueryClient()
   const [showForm, setShowForm] = useState(false)
   const [editing, setEditing] = useState<Plan | null>(null)
-  const [form, setForm] = useState({ name: "", price: "", max_staff: "", max_clients: "", description: "", features: "", is_active: true })
+  const [form, setForm] = useState({ name: "", price: "", max_staff: "", max_clients: "", description: "", features: "", is_active: true, is_public: true })
 
   const { data, isLoading } = useQuery({ queryKey: ["plans"], queryFn: plansApi.list })
 
@@ -44,16 +44,16 @@ export default function PlansPage() {
     onSuccess: () => qc.invalidateQueries({ queryKey: ["plans"] }),
   })
 
-  function resetForm() { setShowForm(false); setEditing(null); setForm({ name: "", price: "", max_staff: "", max_clients: "", description: "", features: "", is_active: true }) }
+  function resetForm() { setShowForm(false); setEditing(null); setForm({ name: "", price: "", max_staff: "", max_clients: "", description: "", features: "", is_active: true, is_public: true }) }
   function editPlan(p: Plan) {
     setEditing(p); setShowForm(true)
-    setForm({ name: p.name, price: String(p.price), max_staff: String(p.max_staff), max_clients: String(p.max_clients), description: p.description || "", features: (p.features || []).join("\n"), is_active: p.is_active })
+    setForm({ name: p.name, price: String(p.price), max_staff: String(p.max_staff), max_clients: String(p.max_clients), description: p.description || "", features: (p.features || []).join("\n"), is_active: p.is_active, is_public: p.is_public !== false })
   }
 
   return (
     <AppShell>
       <PageHeader title="Subscription Plans" description="Manage pricing plans and features"
-        actions={<Button size="sm" onClick={() => { setEditing(null); setShowForm(!showForm); setForm({ name: "", price: "", max_staff: "", max_clients: "", description: "", features: "", is_active: true }) }}>
+        actions={<Button size="sm" onClick={() => { setEditing(null); setShowForm(!showForm); setForm({ name: "", price: "", max_staff: "", max_clients: "", description: "", features: "", is_active: true, is_public: true }) }}>
           <Plus size={14} className="mr-1" /> {showForm ? "Cancel" : "New Plan"}
         </Button>}
       />
@@ -77,6 +77,8 @@ export default function PlansPage() {
                 <textarea className="w-full rounded border border-slate-300 px-3 py-1.5 text-sm h-20" value={form.features} onChange={e => setForm(p => ({ ...p, features: e.target.value }))} /></div>
               <div className="flex items-center gap-2"><input type="checkbox" id="plan-active" checked={form.is_active} onChange={e => setForm(p => ({ ...p, is_active: e.target.checked }))} />
                 <label htmlFor="plan-active" className="text-sm">Active</label></div>
+              <div className="flex items-center gap-2"><input type="checkbox" id="plan-public" checked={form.is_public} onChange={e => setForm(p => ({ ...p, is_public: e.target.checked }))} />
+                <label htmlFor="plan-public" className="text-sm">Public (list on pricing page)</label></div>
             </div>
             <div className="mt-4 flex gap-2">
               <Button size="sm" onClick={() => editing ? updateMutation.mutate() : createMutation.mutate()}>
@@ -92,8 +94,11 @@ export default function PlansPage() {
         columns={[
           { key: "name", header: "Name" },
           { key: "price", header: "Price", render: (p: Plan) => formatCurrency(p.price) },
-          { key: "max_staff", header: "Max Staff" },
-          { key: "max_clients", header: "Max Clients" },
+          { key: "max_staff", header: "Max Staff", render: (p: Plan) => p.max_staff === -1 ? "Unlimited" : p.max_staff },
+          { key: "max_clients", header: "Max Clients", render: (p: Plan) => p.max_clients === -1 ? "Unlimited" : p.max_clients },
+          { key: "is_public", header: "Visibility", render: (p: Plan) => p.is_public === false
+            ? <span className="text-xs font-medium text-amber-600">Internal</span>
+            : <span className="text-xs font-medium text-slate-500">Public</span> },
           { key: "is_active", header: "Active", render: (p: Plan) => p.is_active ? <Check size={16} className="text-emerald-600" /> : <X size={16} className="text-slate-500" /> },
           { key: "subscriber_count", header: "Subscribers" },
           { key: "actions", header: "Actions", render: (p: Plan) => (
