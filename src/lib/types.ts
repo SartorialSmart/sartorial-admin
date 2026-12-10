@@ -99,7 +99,7 @@ export interface Plan {
   max_clients: number; max_orders: number; max_staff: number; max_inventory_items: number
   has_reports: boolean; has_analytics: boolean; has_payroll: boolean; has_vendor_management: boolean
   has_api_access: boolean; has_priority_support: boolean
-  is_active: boolean; is_free: boolean; sort_order: number; trial_days: number; is_recommended: boolean
+  is_active: boolean; is_free: boolean; is_public?: boolean; sort_order: number; trial_days: number; is_recommended: boolean
   features?: string[]; active_subscriptions: number; subscriber_count?: number
   created_at: string; updated_at: string
 }
