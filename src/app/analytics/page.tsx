@@ -84,8 +84,8 @@ export default function AnalyticsPage() {
           <CardContent className="space-y-3">
             {[
               ["Organizations", formatNumber(advanced.organizations.total)],
-              ["Total Clients", formatNumber(advanced.usage.total_clients)],
-              ["Inventory Items", formatNumber(advanced.usage.total_inventory)],
+              ["Total Clients", formatNumber(advanced.operations.total_clients)],
+              ["Inventory Items", formatNumber(advanced.operations.total_inventory)],
               ["Conversion Rate", `${advanced.subscriptions.conversion_rate}%`],
             ].map(([label, val]) => (
               <div key={label} className="flex justify-between text-sm">

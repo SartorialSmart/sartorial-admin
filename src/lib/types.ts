@@ -1,20 +1,31 @@
 export interface AdminOverview {
   users: { total: number; super_admins: number; organizations: number; staff: number; inactive: number }
-  // Platform activity counts + subscription health (no clients).
-  accounts: {
-    orders: number; inventory_items: number; expenses: number
-    active_subscriptions: number; trialing_subscriptions: number
-    expired_subscriptions: number; past_due_subscriptions: number
+  // Platform activity counts + subscription health.
+  business: {
+    clients: number; orders: number; orders_this_month: number
+    active_subscriptions: number; expired_subscriptions: number
   }
-  // Sartorial's own revenue (what merchants pay Sartorial).
-  billing: { subscription_revenue: number; revenue_this_month: number; new_organizations_this_month: number }
+  operations: { low_stock_items: number; overdue_orders: number; pending_orders: number }
+  // Merchant business money block. Owner-only, so absent for support staff.
+  money?: {
+    order_value: number; payments_collected: number
+    expenses: number; transactions_successful: number
+  }
 }
 
 export interface AdvancedAnalytics {
   revenue: { total_revenue: number; this_month: number; prev_month: number; mrr: number; arr: number; growth_rate: number }
   organizations: { total: number; active: number; inactive: number; this_month_new: number; growth_rate: number }
   subscriptions: { total: number; active: number; churned: number; churn_rate: number; conversion_rate: number; free: number; past_due: number }
-  usage: { total_clients: number; total_inventory: number }
+  operations: {
+    total_clients: number; total_orders: number; pending_orders: number; overdue_orders: number
+    completed_orders: number; in_progress_orders: number; total_inventory: number; low_stock_items: number
+  }
+  // Merchant business financials. Owner-only, so absent for support staff.
+  financials?: {
+    total_order_value: number; total_payments_collected: number; total_expenses: number
+    profit: number; profit_margin: number; outstanding_balance: number
+  }
 }
 
 export interface OrgUsage {
