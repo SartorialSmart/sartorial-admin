@@ -74,6 +74,8 @@ export const orgApi = {
     api.get<{ organization: any; events: ActivityEvent[] }>(`/organizations/${id}/activity/`).then((r) => r.data),
   usage: (id: string) =>
     api.get<OrgUsage>(`/organizations/${id}/usage/`).then((r) => r.data),
+  assignPlan: (id: string, plan_id: string, status?: string) =>
+    api.post(`/organizations/${id}/assign-plan/`, { plan_id, status }).then((r) => r.data),
 }
 
 // Bulk Operations

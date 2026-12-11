@@ -63,11 +63,17 @@ export default function OrganizationDetailPage() {
     onSuccess: () => { invalidateSub(); setFeedback({ ok: true, text: "Plan updated." }) },
     onError: onSubError,
   })
+  // Orgs with no subscription record can't be overridden — assign a plan instead.
+  const assignPlan = useMutation({
+    mutationFn: () => orgApi.assignPlan(id, planId),
+    onSuccess: (r: any) => { invalidateSub(); setFeedback({ ok: true, text: r?.detail || "Plan assigned." }) },
+    onError: onSubError,
+  })
 
   if (isLoading) return <AppShell><div className="h-8 w-48 animate-pulse rounded bg-slate-100" /></AppShell>
   if (!org) return <AppShell><p>Organization not found</p></AppShell>
 
-  const busy = activateTrial.isPending || extendTrial.isPending || changePlan.isPending
+  const busy = activateTrial.isPending || extendTrial.isPending || changePlan.isPending || assignPlan.isPending
   const expiry = expiryTone(sub ?? null)
   const planList = (plans?.results || []) as Plan[]
 
@@ -116,7 +122,30 @@ export default function OrganizationDetailPage() {
           </CardHeader>
           <CardContent>
             {!sub ? (
-              <p className="text-sm text-slate-500">No subscription record for this organization.</p>
+              <>
+                <p className="text-sm text-slate-500">No subscription record for this organization.</p>
+                <div className="mt-4 flex flex-wrap items-end gap-3">
+                  <div className="flex-1 min-w-[200px]">
+                    <label className="block text-xs text-slate-600 mb-1">Assign plan</label>
+                    <select value={planId} onChange={(e) => setPlanId(e.target.value)}
+                      className="w-full rounded border border-slate-300 px-3 py-1.5 text-sm bg-white">
+                      <option value="">Select a plan…</option>
+                      {planList.map((p) => (
+                        <option key={p.id} value={p.id}>{p.name}{p.is_public === false ? " (internal)" : ""} — {formatCurrency(p.price)}/{p.interval}</option>
+                      ))}
+                    </select>
+                  </div>
+                  <Button size="sm" disabled={busy || !planId} onClick={() => assignPlan.mutate()}>
+                    {assignPlan.isPending ? "Assigning…" : "Assign plan"}
+                  </Button>
+                </div>
+                {feedback && (
+                  <div className={`mt-4 flex items-center gap-2 rounded-lg px-3 py-2 text-sm ${feedback.ok ? "bg-emerald-50 text-emerald-700" : "bg-red-50 text-red-700"}`}>
+                    {feedback.ok && <CheckCircle size={14} />}
+                    {feedback.text}
+                  </div>
+                )}
+              </>
             ) : (
               <>
                 <div className="flex flex-wrap items-end justify-between gap-4">
