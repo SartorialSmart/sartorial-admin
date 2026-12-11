@@ -163,7 +163,7 @@ export default function OrganizationDetailPage() {
                       className="w-full rounded border border-slate-300 px-3 py-1.5 text-sm bg-white">
                       <option value="">Select a plan…</option>
                       {planList.map((p) => (
-                        <option key={p.id} value={p.id}>{p.name} — {formatCurrency(p.price)}/{p.interval}</option>
+                        <option key={p.id} value={p.id}>{p.name}{p.is_public === false ? " (internal)" : ""} — {formatCurrency(p.price)}/{p.interval}</option>
                       ))}
                     </select>
                   </div>
