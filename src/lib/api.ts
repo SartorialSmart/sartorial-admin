@@ -120,7 +120,7 @@ export const subsApi = {
   activateTrial: (id: string, days: number) =>
     api.post(`/subscriptions/${id}/activate-trial/`, { days }).then((r) => r.data),
   forOrganization: (organizationId: string) =>
-    api.get<PaginatedResponse<Subscription>>("/subscriptions/", { params: { organization_id: organizationId } })
+    api.get<PaginatedResponse<Subscription>>("/subscriptions/", { params: { organization_id: organizationId, page_size: "20" } })
       .then((r) => r.data.results?.[0] ?? null),
 }
 
