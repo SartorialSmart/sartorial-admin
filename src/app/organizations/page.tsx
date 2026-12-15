@@ -53,8 +53,8 @@ export default function OrganizationsPage() {
             {av.initials}
           </span>
           <div className="min-w-0">
-            <p className="truncate font-medium text-slate-800">{o.email}</p>
-            <p className="truncate text-xs text-slate-500">{o.full_name || "—"}</p>
+            <p className="truncate font-medium text-slate-800">{o.full_name || "—"}</p>
+            <p className="truncate text-xs text-slate-500">{o.email}</p>
           </div>
         </div>
       )
@@ -63,7 +63,6 @@ export default function OrganizationsPage() {
     { key: "subscription_plan", header: "Plan", render: (o: Organization) => (
       <span className="text-sm">{o.subscription_plan || "—"}</span>
     )},
-    { key: "subscription_status", header: "Sub Status", render: (o: Organization) => o.subscription_status ? <StatusBadge status={o.subscription_status} /> :               <span className="text-slate-500">—</span> },
     { key: "subscription_start", header: "Plan Start", render: (o: Organization) => o.subscription_start ? formatDate(o.subscription_start) : <span className="text-slate-500">—</span> },
     { key: "subscription_end", header: "Plan End", render: (o: Organization) => o.subscription_end ? formatDate(o.subscription_end) : <span className="text-slate-500">—</span> },
     { key: "date_joined", header: "Joined", render: (o: Organization) => formatDate(o.date_joined) },
