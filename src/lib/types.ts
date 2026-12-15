@@ -77,6 +77,7 @@ export interface Organization {
   // Statistical activity counts only — no clients (the org's own customers).
   staff_count: number; inventory_count: number; order_count: number; expense_count: number
   subscription_status: string | null; subscription_plan: string | null
+  subscription_start?: string | null; subscription_end?: string | null
 }
 
 export interface AuditLogEntry {

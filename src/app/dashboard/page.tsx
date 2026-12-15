@@ -8,8 +8,8 @@ import { PageHeader } from "@/components/shared/page-header"
 import { AppShell } from "@/components/layout/app-shell"
 import { formatCurrency } from "@/lib/utils"
 import {
-  Building2, Users, DollarSign, ShoppingBag, AlertTriangle, LayoutDashboard,
-  CreditCard, TrendingUp, TrendingDown, Sparkles,
+  Building2, Users, DollarSign, AlertTriangle, LayoutDashboard,
+  CreditCard, Sparkles,
 } from "lucide-react"
 import {
   BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer,
@@ -82,14 +82,8 @@ export default function DashboardPage() {
             description={`${advanced?.organizations?.this_month_new ?? 0} new this month`} />
           <StatCard title="Total Users" value={overview?.users?.total ?? "—"} icon={Users} accent="violet"
             description={`${overview?.users?.staff ?? 0} staff`} />
-          <StatCard title="Orders" value={overview?.business?.orders ?? "—"} icon={ShoppingBag} accent="sky" />
           <StatCard title="Active Subs" value={overview?.business?.active_subscriptions ?? "—"} icon={CreditCard} accent="emerald"
             description={`${overview?.business?.expired_subscriptions ?? 0} expired`} />
-          <StatCard title="MRR" value={`₦${((advanced?.revenue?.mrr || 0) / 1e3).toFixed(0)}K`} icon={TrendingUp} accent="emerald"
-            trend={{ value: advanced?.revenue?.growth_rate || 0, positive: (advanced?.revenue?.growth_rate || 0) >= 0 }} />
-          <StatCard title="ARR" value={`₦${((advanced?.revenue?.arr || 0) / 1e6).toFixed(1)}M`} icon={TrendingUp} accent="indigo" />
-          <StatCard title="Churn Rate" value={`${advanced?.subscriptions?.churn_rate || 0}%`} icon={TrendingDown} accent="rose"
-            trend={{ value: advanced?.subscriptions?.churn_rate || 0, positive: false }} />
           <StatCard title="Subscription Revenue" value={formatCurrency(advanced?.revenue?.total_revenue || 0)} icon={DollarSign} accent="amber"
             description={`${formatCurrency(advanced?.revenue?.this_month || 0)} this month`} />
         </div>
@@ -180,7 +174,6 @@ export default function DashboardPage() {
               {[
                 { label: "Total Revenue", value: formatCurrency(advanced?.revenue?.total_revenue || 0) },
                 { label: "This Month", value: formatCurrency(advanced?.revenue?.this_month || 0) },
-                { label: "MRR", value: formatCurrency(advanced?.revenue?.mrr || 0) },
                 { label: "Conversion", value: `${advanced?.subscriptions?.conversion_rate || 0}%` },
               ].map((item) => (
                 <div key={item.label} className="flex justify-between text-sm">
@@ -204,10 +197,6 @@ export default function DashboardPage() {
               <div className="flex items-center justify-between">
                 <span className="text-sm text-slate-600">Organizations</span>
                 <span className="text-sm font-semibold">{overview?.users?.organizations ?? "—"}</span>
-              </div>
-              <div className="flex items-center justify-between">
-                <span className="text-sm text-slate-600">Orders</span>
-                <span className="text-sm font-semibold">{overview?.business?.orders ?? "—"}</span>
               </div>
               <div className="flex items-center justify-between">
                 <span className="text-sm text-slate-600">Expenses</span>

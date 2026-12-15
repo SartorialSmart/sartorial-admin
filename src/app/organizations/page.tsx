@@ -64,10 +64,8 @@ export default function OrganizationsPage() {
       <span className="text-sm">{o.subscription_plan || "—"}</span>
     )},
     { key: "subscription_status", header: "Sub Status", render: (o: Organization) => o.subscription_status ? <StatusBadge status={o.subscription_status} /> :               <span className="text-slate-500">—</span> },
-    { key: "staff_count", header: "Staff" },
-    { key: "order_count", header: "Orders" },
-    { key: "inventory_count", header: "Inventory" },
-    { key: "expense_count", header: "Expenses" },
+    { key: "subscription_start", header: "Plan Start", render: (o: Organization) => o.subscription_start ? formatDate(o.subscription_start) : <span className="text-slate-500">—</span> },
+    { key: "subscription_end", header: "Plan End", render: (o: Organization) => o.subscription_end ? formatDate(o.subscription_end) : <span className="text-slate-500">—</span> },
     { key: "date_joined", header: "Joined", render: (o: Organization) => formatDate(o.date_joined) },
     { key: "last_login", header: "Last Login", render: (o: Organization) => o.last_login ? formatDateTime(o.last_login) : "Never" },
   ]
